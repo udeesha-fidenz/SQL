@@ -1,0 +1,14 @@
+CREATE OR REPLACE FUNCTION add_order(p_customer_id INT, p_book_id INT, p_quantity INT)
+RETURNS VOID AS $$
+BEGIN
+    -- Insert into orders
+    INSERT INTO orders (customer_id, status) VALUES (p_customer_id, 'pending') RETURNING order_id INTO STRICT _order_id;
+
+    -- Insert into order_details
+    INSERT INTO order_details (order_id, book_id, quantity, price)
+    SELECT _order_id, p_book_id, p_quantity, price FROM books WHERE book_id = p_book_id;
+
+    -- Reduce stock
+    UPDATE books SET stock = stock - p_quantity WHERE book_id = p_book_id;
+END;
+$$ LANGUAGE plpgsql;

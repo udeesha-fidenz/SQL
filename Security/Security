@@ -1,0 +1,5 @@
+-- Create a read-only user
+CREATE USER read_user WITH PASSWORD 'password123';
+GRANT CONNECT ON DATABASE bookstore TO read_user;
+GRANT USAGE ON SCHEMA public TO read_user;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO read_user;

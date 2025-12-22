@@ -1,0 +1,18 @@
+-- INNER JOIN
+SELECT c.first_name, b.title, od.quantity
+FROM order_details od
+JOIN orders o ON od.order_id = o.order_id
+JOIN customers c ON o.customer_id = c.customer_id
+JOIN books b ON od.book_id = b.book_id;
+
+-- LEFT JOIN (customers with orders, even if they have none)
+SELECT c.first_name, o.order_id
+FROM customers c
+LEFT JOIN orders o ON c.customer_id = o.customer_id;
+
+-- AGGREGATE JOIN
+SELECT c.first_name, SUM(od.quantity * od.price) AS total_spent
+FROM customers c
+JOIN orders o ON c.customer_id = o.customer_id
+JOIN order_details od ON o.order_id = od.order_id
+GROUP BY c.first_name;

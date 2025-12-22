@@ -1,0 +1,8 @@
+BEGIN;
+
+UPDATE books SET stock = stock - 1 WHERE book_id = 1;
+INSERT INTO order_details (order_id, book_id, quantity, price)
+VALUES (1, 1, 1, 15.99);
+
+ROLLBACK;
+COMMIT;
